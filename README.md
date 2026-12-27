@@ -13,8 +13,9 @@ questions in plain business language:
 - What has been done?
 - Who is working with whom?
 
-> **Status: design complete, development not started yet.**
-> There is nothing to install yet. This repository contains the design documents.
+> **Status: design complete, development just started.**
+> There is nothing to install yet. This repository contains the design documents
+> and the initial code structure.
 
 ## What it will look like
 

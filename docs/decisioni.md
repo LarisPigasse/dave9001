@@ -65,6 +65,11 @@ cartelle `vocabularies`, `docker`, `docs`. Il contratto è l'unica dipendenza co
 CloudEvents rende DAVE interoperabile con strumenti esistenti. Da Zod si generano i tipi TypeScript
 e i JSON Schema per agenti scritti in altri linguaggi. Dettagli in `contratto-eventi-v1.md`.
 
+**D27 — pnpm e Node.js 24 o successivo** · *Deciso*
+pnpm gestisce i workspace del monorepo e impedisce a un pacchetto di usare dipendenze non dichiarate;
+la versione è fissata in `package.json` (`packageManager`), uguale per tutti.
+Node.js 24 è il minimo perché il supporto della 22 termina il 30 aprile 2027; consigliata la 26.
+
 ## Principi
 
 **D12 — Gli eventi li emette codice deterministico, mai l'LLM** · *Deciso*

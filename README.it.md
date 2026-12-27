@@ -13,8 +13,9 @@ risponde, in linguaggio aziendale, a quattro domande:
 - Cosa è stato fatto?
 - Chi lavora con chi?
 
-> **Stato: progettazione completata, sviluppo non ancora iniziato.**
-> Non c'è ancora nulla da installare. Questo repository contiene i documenti di progetto.
+> **Stato: progettazione completata, sviluppo appena iniziato.**
+> Non c'è ancora nulla da installare. Questo repository contiene i documenti di progetto
+> e la struttura iniziale del codice.
 
 ## Come si presenterà
 
