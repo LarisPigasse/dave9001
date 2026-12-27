@@ -9,7 +9,7 @@
 >   Va confermato alla prima occasione utile, prima di scrivere il codice che ne dipende.
 > - **Aperto** — richiede una decisione.
 
-Ultimo aggiornamento: 16 dicembre 2026.
+Ultimo aggiornamento: 27 dicembre 2026.
 
 ---
 
@@ -61,25 +61,25 @@ Il registro si protegge a livello di database: l'utente applicativo ha solo `INS
 Pacchetti `contract`, `sdk-node`, `server`, `web`, `simulator`, `adapters/claude-code`;
 cartelle `vocabularies`, `docker`, `docs`. Il contratto è l'unica dipendenza condivisa.
 
-**D11 — Contratto degli eventi: busta CloudEvents 1.0, schemi Zod come fonte unica** · *Proposto*
+**D11 — Contratto degli eventi: busta CloudEvents 1.0, schemi Zod come fonte unica** · *Deciso*
 CloudEvents rende DAVE interoperabile con strumenti esistenti. Da Zod si generano i tipi TypeScript
 e i JSON Schema per agenti scritti in altri linguaggi. Dettagli in `contratto-eventi-v1.md`.
 
 ## Principi
 
-**D12 — Gli eventi li emette codice deterministico, mai l'LLM** · *Proposto*
+**D12 — Gli eventi li emette codice deterministico, mai l'LLM** · *Deciso*
 Orchestratori, hook e SDK emettono gli eventi. Se fosse il modello a "dichiarare" i propri progressi,
 il non-determinismo rientrerebbe nella vista.
 
-**D13 — Esito dichiarato ≠ esito verificato** · *Proposto*
+**D13 — Esito dichiarato ≠ esito verificato** · *Deciso*
 `work.completed` porta l'esito dichiarato dall'agente; `work.verified` quello verificato da una persona
 o da un controllo automatico. La vista li distingue, per evitare fiducia cieca nelle autodichiarazioni.
 
-**D14 — Il silenzio è un'informazione** · *Proposto*
+**D14 — Il silenzio è un'informazione** · *Deciso*
 Un agente che non dà notizie oltre una soglia viene segnalato ("nessuna notizia da Vera da 32 minuti").
 Soglia parametrica con limiti.
 
-**D15 — Traduzione semantica deterministica con ICU MessageFormat** · *Proposto*
+**D15 — Traduzione semantica deterministica con ICU MessageFormat** · *Deciso*
 Le frasi nascono da template (gestione di plurali e genere in italiano), mai da un LLM a runtime.
 Un LLM può aiutare a scrivere le bozze dei template. I template sono dati, non codice, fin dal primo
 giorno; l'editor visuale dei vocabolari (il "Semantic CMS" dell'addendum) è rimandato alla fase 5.
@@ -94,7 +94,7 @@ ha conservazione breve e ogni accesso è tracciato.
 L'adattatore per gli hook di Claude Code fornisce un agente vero da osservare (lo sviluppo stesso di DAVE).
 Il simulatore genera scenari aziendali realistici (reparti, consegne, approvazioni) per sviluppo, demo e test.
 
-**D18 — Le persone stanno nel racconto, non sotto la lente** · *Proposto*
+**D18 — Le persone stanno nel racconto, non sotto la lente** · *Deciso*
 Le persone compaiono con nome e ruolo nel lavoro (chi chiede, chi approva, chi riceve), mai con metriche
 individuali di prestazione. L'assenza si vede solo tramite la delega, mai tramite rilevamento di presenza.
 Motivo anche normativo: art. 4 dello Statuto dei Lavoratori, L. 132/2025 art. 11, GDPR.
