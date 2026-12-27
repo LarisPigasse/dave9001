@@ -18,9 +18,9 @@ Il nome è un omaggio a *2001: Odissea nello spazio*: questa volta è Dave a ved
 
 ## Stato attuale
 
-- **Fase:** Fase 0 in corso, **scheletro del monorepo creato** (pnpm, TypeScript, pacchetto `contract`).
-- **Prossimo passo:** schemi Zod della busta e dei 4 tipi di evento della fase 1,
-  con i relativi test, in `packages/contract`. Vedi `docs/decisioni.md`, sezione "Piano".
+- **Fase:** Fase 0 in corso. Pronti lo scheletro del monorepo e, in `packages/contract`,
+  gli schemi Zod della busta e dei 4 tipi di evento della fase 1, con i test.
+- **Prossimo passo:** JSON Schema generati dagli schemi Zod, poi SDK emettitore e simulatore minimo. Vedi `docs/decisioni.md`, sezione "Piano".
 - **Punti aperti da chiudere con l'utente:** A1–A5 in `docs/decisioni.md`.
 
 ## Regole di collaborazione (vincolanti)

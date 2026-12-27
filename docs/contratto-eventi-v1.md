@@ -26,7 +26,7 @@
 |---|:---:|---|---|
 | `specversion` | ✓ | `"1.0"` | Versione di CloudEvents |
 | `id` | ✓ | UUIDv7 | Identificativo unico, ordinato nel tempo. È la **chiave di idempotenza**: un reinvio con lo stesso `id` viene ignorato |
-| `source` | ✓ | URI-reference | Chi emette tecnicamente: `/orchestrators/fatturazione`, `/adapters/claude-code` |
+| `source` | ✓ | URI-reference, massimo 256 caratteri, senza spazi | Chi emette tecnicamente: `/orchestrators/fatturazione`, `/adapters/claude-code` |
 | `type` | ✓ | `dave9001.<famiglia>.<azione>` | Tipo di evento (vedi vocabolario) |
 | `time` | ✓ | RFC 3339 | Quando il fatto è **accaduto** |
 | `subject` | ✓ | stringa | Identificativo della **pratica**, unico per `source` |
@@ -59,7 +59,7 @@ non dichiarato manda l'evento in quarantena.
 |---|---|
 | Entità | `^(agent\|human\|system):[a-z0-9][a-z0-9-]{0,62}$` |
 | Pratica (`subject`) | Lettere, cifre, `. _ : -`; lunghezza massima 128 |
-| Codici (`reason_code`, `category`, chiavi delle metriche) | `snake_case`, tradotti dai vocabolari |
+| Codici (`reason_code`, `category`, chiavi delle metriche) | `snake_case`, tradotti dai vocabolari. Le chiavi delle metriche hanno al massimo 63 caratteri |
 
 ---
 
@@ -93,7 +93,7 @@ in `modello-ruoli.md`.
 ## Contenuto di ogni tipo
 
 Legenda: **grassetto** = obbligatorio. I campi di testo libero sono brevi per costruzione
-(vedi "Limiti").
+(vedi "Limiti"): gli spazi all'inizio e alla fine vengono tolti e un testo vuoto non è valido.
 
 ### Pratica
 
@@ -107,7 +107,7 @@ Legenda: **grassetto** = obbligatorio. I campi di testo libero sono brevi per co
 | `work.blocked` | **`reason_code`** (`waiting_data` · `waiting_dependency` · `waiting_external` · `other`), `blocked_by` (`subject`), `note` |
 | `work.unblocked` | `note` |
 | `work.handed_off` | **`to`** (entità, oppure `owner` = il referente dell'agente), `role`, `note` |
-| `work.completed` | **`outcome`** (`success` · `partial`), `summary`, `metrics`, `artifacts` (`{label, ref}`), `next` (`{to, role}`) |
+| `work.completed` | **`outcome`** (`success` · `partial`), `summary`, `metrics`, `artifacts` (`{label, ref}`), `next` (`{to, role}`, entrambi obbligatori; `to` è un'entità oppure `owner`) |
 | `work.verified` | **`result`** (`passed` · `failed`), `reason_code`, `note` |
 | `work.failed` | **`category`** (`missing_data` · `external_service` · `permission_denied` · `timeout` · `internal_error` · `other`), **`retryable`**, `summary`, `metrics` |
 | `work.cancelled` | `reason_code`, `note` |
