@@ -57,7 +57,7 @@ ricostruisce i modelli. Non è "event sourcing" in senso stretto: gli eventi arr
 esterni, il registro è di integrazione e di audit.
 Il registro si protegge a livello di database: l'utente applicativo ha solo `INSERT` e `SELECT`.
 
-**D10 — Monorepo** · *Proposto*
+**D10 — Monorepo** · *Deciso*
 Pacchetti `contract`, `sdk-node`, `server`, `web`, `simulator`, `adapters/claude-code`;
 cartelle `vocabularies`, `docker`, `docs`. Il contratto è l'unica dipendenza condivisa.
 
@@ -85,7 +85,7 @@ Un LLM può aiutare a scrivere le bozze dei template. I template sono dati, non 
 giorno; l'editor visuale dei vocabolari (il "Semantic CMS" dell'addendum) è rimandato alla fase 5.
 I template sono versionati e ogni modifica è un evento di governance.
 
-**D16 — Privacy tramite lo schema; quarantena** · *Proposto*
+**D16 — Privacy tramite lo schema; quarantena** · *Deciso*
 Ogni tipo di evento dichiara i propri campi; un evento con campi non dichiarati o malformato non viene
 scartato ma finisce in **quarantena** con l'errore di validazione. La quarantena è visibile solo al root,
 ha conservazione breve e ogni accesso è tracciato.
