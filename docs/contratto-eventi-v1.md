@@ -1,12 +1,17 @@
 # DAVE 9001 — Contratto degli eventi v1 (bozza)
 
-> Riferimenti nel registro: D11–D16, A1–A3. Stato: **bozza da validare** prima della Fase 0.
+> Riferimenti nel registro: D11–D16, A1–A3.
+> Stato: **validati** (27 dicembre 2026) la busta e i 4 tipi della fase 1 — `work.created`,
+> `work.started`, `work.completed`, `work.failed`. Gli altri tipi restano **in bozza**.
+>
 > Il contratto è il cuore del progetto open source: chi scrive un agente deve poterlo seguire
 > senza conoscere DAVE dall'interno.
 
 ## Principi
 
-1. **Busta CloudEvents 1.0.** Chi usa già strumenti CloudEvents parla con DAVE senza adattatori.
+1. **Busta CloudEvents 1.0.** Librerie e strumenti CloudEvents esistenti si possono riusare; gli eventi
+   vanno però compilati secondo questo contratto, che rende obbligatori `subject` e `dataschema`
+   (facoltativi in CloudEvents) e le estensioni `actorid` e `correlationid`.
 2. **Vocabolario di business.** Gli eventi descrivono fatti del lavoro (una pratica è iniziata,
    è stata consegnata, attende un'approvazione), non meccanismi interni degli agenti.
 3. **Gli agenti non scrivono frasi.** Mandano dati strutturati; le frasi le producono i vocabolari.
@@ -41,7 +46,12 @@ l'adattatore di Claude Code (`source`) emette per conto di `agent:claude-code` (
 e DAVE stesso (`source: /system`) emette la decisione presa da `human:marco`.
 
 **Campi aggiunti dal server**, mai inviati dagli agenti: ora di ricezione, numero di sequenza,
-esito della validazione.
+esito della validazione, nomi delle estensioni scartate.
+
+**Estensioni sconosciute.** CloudEvents permette a chi emette di aggiungere estensioni proprie alla busta.
+DAVE accetta l'evento ma **scarta** quelle non elencate qui sopra: nel registro resta solo il nome
+dell'estensione, mai il valore. La tolleranza vale solo per la busta: dentro `data` ogni campo
+non dichiarato manda l'evento in quarantena.
 
 ### Identificativi
 
@@ -180,8 +190,9 @@ Frase prodotta dal vocabolario italiano per il primo esempio:
 
 ### Validazione e quarantena
 - Ogni evento è validato contro lo schema del proprio `type` e della propria versione (`dataschema`).
-- Campi non dichiarati, tipi errati, limiti superati → l'evento va in **quarantena** con l'errore,
-  non viene scartato. Il mittente riceve una risposta che lo segnala.
+- Campi non dichiarati in `data`, campi obbligatori mancanti, tipi errati, limiti superati → l'evento va
+  in **quarantena** con l'errore, non viene scartato. Il mittente riceve una risposta che lo segnala.
+- Le estensioni sconosciute della busta non causano quarantena: vengono scartate (vedi "La busta").
 - La quarantena è visibile solo al root, ha conservazione breve e ogni accesso è tracciato (D16).
 
 ### Idempotenza e ordine
@@ -194,6 +205,9 @@ Frase prodotta dal vocabolario italiano per il primo esempio:
 - Modifiche **solo additive** all'interno di una versione maggiore (`1.0` → `1.1`).
 - Una modifica non compatibile richiede una nuova versione maggiore (`2.0`); il server accetta
   entrambe per un periodo di transizione configurabile.
+- Un evento con una versione che il server non conosce, per esempio `1.1` quando il server arriva
+  a `1.0`, va in quarantena con l'errore specifico **"versione non supportata"**. Dopo l'aggiornamento
+  di DAVE il root può reinviarlo, finché non scade la conservazione della quarantena.
 
 ### Limiti
 

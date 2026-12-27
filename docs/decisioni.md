@@ -89,6 +89,8 @@ I template sono versionati e ogni modifica è un evento di governance.
 Ogni tipo di evento dichiara i propri campi; un evento con campi non dichiarati o malformato non viene
 scartato ma finisce in **quarantena** con l'errore di validazione. La quarantena è visibile solo al root,
 ha conservazione breve e ogni accesso è tracciato.
+Eccezione: le estensioni CloudEvents sconosciute nella busta non causano quarantena; vengono scartate
+e nel registro ne resta solo il nome.
 
 **D17 — Primo agente reale: Claude Code; simulatore per le demo** · *Proposto*
 L'adattatore per gli hook di Claude Code fornisce un agente vero da osservare (lo sviluppo stesso di DAVE).
