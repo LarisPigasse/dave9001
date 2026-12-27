@@ -220,6 +220,15 @@ Parametri impostati dal root, con limiti verificati nel codice:
 | `event_list_max_items` (elementi in `artifacts`, `depends_on`) | 16 | 4 | 64 |
 | `event_metrics_max_keys` (chiavi in `metrics`) | 16 | 4 | 64 |
 
+### JSON Schema
+Per gli agenti scritti in altri linguaggi, `packages/contract/schemas/<versione>/` contiene un JSON Schema
+per ogni tipo di evento già implementato, completo di busta e `data`. I file sono generati dagli schemi Zod
+con `pnpm schemas`: non si modificano a mano, e un test segnala se non sono aggiornati.
+
+L'ultima parola resta al server, che in due casi può rispondere diversamente:
+- **Limiti:** i file riportano i valori predefiniti; il root può averli cambiati.
+- **Spazi esterni:** il server li toglie prima di misurare un testo, il JSON Schema li conta.
+
 ### Metriche
 Chiavi tecniche in `snake_case`, valori numerici. I vocabolari le traducono con ICU MessageFormat,
 gestendo plurale e genere: `documents_processed: 1` → "1 documento elaborato",

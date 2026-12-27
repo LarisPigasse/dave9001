@@ -4,15 +4,24 @@ import type { ContractLimits } from "./limits.js";
 
 const workRoleSchema = z.enum(["executor", "reviewer", "approver"]);
 
-/** Builds the `data` schemas of the phase 1 events. Undeclared fields are rejected. */
+/**
+ * Builds the `data` schemas of the phase 1 events. Undeclared fields are rejected.
+ * `meta` carries into JSON Schema the rules that Zod cannot convert by itself.
+ */
 export function createWorkDataSchemas(limits: ContractLimits) {
-  const text = z.string().trim().min(1).max(limits.event_text_max_length);
+  const text = z
+    .string()
+    .trim()
+    .min(1)
+    .max(limits.event_text_max_length)
+    .meta({ pattern: "\\S" });
 
   const metrics = z
     .record(z.string().regex(/^[a-z][a-z0-9_]{0,62}$/), z.number())
     .refine((value) => Object.keys(value).length <= limits.event_metrics_max_keys, {
       message: `Too many metrics: at most ${limits.event_metrics_max_keys} keys`,
-    });
+    })
+    .meta({ maxProperties: limits.event_metrics_max_keys });
 
   return {
     "work.created": z.strictObject({

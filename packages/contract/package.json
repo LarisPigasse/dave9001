@@ -9,18 +9,25 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
-    }
+    },
+    "./schemas/*": "./schemas/*"
   },
-  "files": ["dist"],
+  "files": [
+    "dist",
+    "schemas"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc",
-    "test": "vitest run"
+    "test": "vitest run",
+    "schemas": "vitest run test/json-schema.test.ts --update"
   },
   "dependencies": {
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "ajv": "^8.21.0",
+    "ajv-formats": "^3.0.1",
     "vitest": "^5.1.2"
   }
 }
