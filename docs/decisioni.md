@@ -97,7 +97,7 @@ ha conservazione breve e ogni accesso è tracciato.
 Eccezione: le estensioni CloudEvents sconosciute nella busta non causano quarantena; vengono scartate
 e nel registro ne resta solo il nome.
 
-**D17 — Primo agente reale: Claude Code; simulatore per le demo** · *Proposto*
+**D17 — Primo agente reale: Claude Code; simulatore per le demo** · *Deciso*
 L'adattatore per gli hook di Claude Code fornisce un agente vero da osservare (lo sviluppo stesso di DAVE).
 Il simulatore genera scenari aziendali realistici (reparti, consegne, approvazioni) per sviluppo, demo e test.
 
