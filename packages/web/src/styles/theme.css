@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+/* Components use only these names, never fixed colors: a light theme will redefine them. */
+@theme {
+  --color-*: initial;
+  --color-bg-primary: #000000;
+  --color-text-primary: #f5f5f5;
+  --color-text-secondary: #a3a3a3;
+  --color-border-default: #404040;
+  --color-border-strong: #a3a3a3;
+
+  --font-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+@utility text-logo {
+  font-size: clamp(2.5rem, 8vw, 6rem);
+  font-weight: 200;
+  line-height: 1;
+  letter-spacing: 0.25em;
+  /* Balances the space that letter-spacing leaves after the last character. */
+  margin-right: -0.25em;
+}
+
+@utility text-subtitle {
+  font-size: 1.25rem;
+  font-weight: 300;
+  letter-spacing: 0.05em;
+}
+
+body {
+  background-color: var(--color-bg-primary);
+}

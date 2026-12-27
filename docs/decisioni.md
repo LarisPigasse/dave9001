@@ -170,6 +170,19 @@ modello da fornire nella documentazione, da verificare con un consulente.
 
 ## Piano
 
+**D28 — Sviluppo progressivo a partire dall'interfaccia** · *Deciso*
+Le funzionalità si definiscono un passo alla volta, partendo da ciò che si vede. L'azienda inventata
+si costruisce dall'interfaccia; il simulatore è rimandato e ne userà reparti e persone.
+Primi passi, che anticipano parti delle fasi 1 e 2:
+
+1. Pagina iniziale: "DAVE 9001" con il nome dell'azienda, oppure "Inizia ora" se non è stata creata
+2. Creazione dell'azienda, con il primo nucleo del server e PostgreSQL
+3. Reparti: aggiungere, rinominare, togliere
+4. Persone: nome, reparto e ruolo
+
+I passi successivi si decidono insieme. Le fasi qui sotto restano il riferimento per i contenuti,
+non per l'ordine.
+
 Ogni fase produce valore utilizzabile anche se il progetto si fermasse lì.
 Iterazioni di 2 settimane.
 

@@ -12,6 +12,7 @@
     "build": "pnpm -r run build",
     "typecheck": "pnpm build && pnpm -r run typecheck",
     "test": "pnpm build && pnpm -r run test",
+    "dev": "pnpm --filter @dave9001/web run dev",
     "schemas": "pnpm --filter @dave9001/contract run schemas"
   },
   "devDependencies": {
