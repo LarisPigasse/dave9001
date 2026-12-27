@@ -1,0 +1,73 @@
+# ─────────────────────────────────────────────────────────────
+# DAVE 9001 — file e cartelle esclusi dal repository
+# ─────────────────────────────────────────────────────────────
+
+# ── Dipendenze ───────────────────────────────────────────────
+node_modules/
+.pnpm-store/
+
+# ── Build e file generati ────────────────────────────────────
+dist/
+build/
+out/
+*.tsbuildinfo
+.vite/
+.turbo/
+.cache/
+
+# ── Segreti e configurazione locale ──────────────────────────
+# I file .env contengono password e chiavi: mai nel repository.
+# Fa eccezione .env.example, il modello documentato da copiare.
+.env
+.env.*
+!.env.example
+
+# Certificati e chiavi
+*.pem
+*.key
+*.crt
+*.p12
+
+# ── Dati locali di sviluppo ──────────────────────────────────
+# Volumi Docker montati in locale (PostgreSQL, upload, backup)
+docker/data/
+docker/volumes/
+backups/
+*.dump
+*.sql.gz
+
+# ── Test e copertura ─────────────────────────────────────────
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+
+# ── Log ──────────────────────────────────────────────────────
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ── Claude Code: impostazioni personali ──────────────────────
+# .claude/settings.json (condiviso, es. gli hook dell'adattatore) resta nel repository;
+# le impostazioni e le note personali no.
+.claude/settings.local.json
+CLAUDE.local.md
+
+# ── Editor ───────────────────────────────────────────────────
+# Si condividono solo le estensioni consigliate e le impostazioni di progetto.
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*~
+
+# ── Sistema operativo ────────────────────────────────────────
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+._*

@@ -1,0 +1,27 @@
+# ─────────────────────────────────────────────────────────────
+# DAVE 9001 — normalizzazione dei file nel repository
+# ─────────────────────────────────────────────────────────────
+
+# Regola generale: testo con terminazioni di riga Unix (LF).
+# Gli script e i file di configurazione girano nei container Linux:
+# un CRLF di Windows li romperebbe con errori difficili da capire.
+* text=auto eol=lf
+
+# Eccezioni Windows: questi script devono restare CRLF.
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# File binari: mai convertiti, mai confrontati come testo.
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+*.webp  binary
+*.pdf   binary
+*.woff  binary
+*.woff2 binary
+*.ttf   binary
+*.zip   binary
+*.gz    binary
