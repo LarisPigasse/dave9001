@@ -1,0 +1,29 @@
+{
+  "name": "@dave9001/sdk-node",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Event emitter for Node.js agents reporting to DAVE 9001",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@dave9001/contract": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "vitest": "^5.1.2"
+  }
+}

@@ -188,6 +188,20 @@ Frase prodotta dal vocabolario italiano per il primo esempio:
 
 ## Regole
 
+### Invio
+Gli eventi si inviano con `POST /api/v1/events`, **uno per richiesta**, in formato
+`application/cloudevents+json` e con la credenziale nell'intestazione `Authorization: Bearer`.
+
+| Risposta | Significato | Cosa fa chi invia |
+|---|---|---|
+| `2xx` | Evento accettato, oppure duplicato già ricevuto | Prosegue |
+| `422` | Evento in quarantena | Lo segnala, non lo rimanda |
+| `408`, `429`, `5xx` o nessuna risposta | Problema temporaneo | Riprova con lo stesso `id` |
+| Altre, per esempio `401` | Richiesta non accettata | Lo segnala, non lo rimanda |
+
+Per gli agenti in Node.js se ne occupa l'SDK (`packages/sdk-node`): un problema di DAVE
+non interrompe mai il lavoro dell'agente.
+
 ### Validazione e quarantena
 - Ogni evento è validato contro lo schema del proprio `type` e della propria versione (`dataschema`).
 - Campi non dichiarati in `data`, campi obbligatori mancanti, tipi errati, limiti superati → l'evento va

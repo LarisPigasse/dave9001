@@ -8,6 +8,9 @@ export const SCHEMA_VERSION = "1.0";
 
 export type EventName = keyof WorkDataSchemas;
 
+/** What an agent provides as `data`, before defaults are applied. */
+export type EventInput<Name extends EventName> = z.input<WorkDataSchemas[Name]>;
+
 /** A valid event: checking `type` narrows `data`. */
 export type DaveEvent = {
   [Name in EventName]: Omit<Envelope, "type" | "data"> & {

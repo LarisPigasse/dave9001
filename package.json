@@ -10,9 +10,9 @@
   },
   "scripts": {
     "build": "pnpm -r run build",
-    "typecheck": "pnpm -r run typecheck",
-    "test": "pnpm -r run test",
-    "schemas": "pnpm -r run schemas"
+    "typecheck": "pnpm build && pnpm -r run typecheck",
+    "test": "pnpm build && pnpm -r run test",
+    "schemas": "pnpm --filter @dave9001/contract run schemas"
   },
   "devDependencies": {
     "typescript": "^7.1.2"

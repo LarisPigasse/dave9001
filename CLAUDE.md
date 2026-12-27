@@ -20,8 +20,8 @@ Il nome è un omaggio a *2001: Odissea nello spazio*: questa volta è Dave a ved
 
 - **Fase:** Fase 0 in corso. Pronti lo scheletro del monorepo e, in `packages/contract`,
   gli schemi Zod della busta e dei 4 tipi di evento della fase 1, con i test e i JSON Schema
-  generati (`pnpm schemas` li aggiorna).
-- **Prossimo passo:** SDK emettitore, poi simulatore minimo. Vedi `docs/decisioni.md`, sezione "Piano".
+  generati (`pnpm schemas` li aggiorna). Pronto anche l'SDK emettitore, in `packages/sdk-node`.
+- **Prossimo passo:** simulatore minimo. Vedi `docs/decisioni.md`, sezione "Piano".
 - **Punti aperti da chiudere con l'utente:** A1–A5 in `docs/decisioni.md`.
 
 ## Regole di collaborazione (vincolanti)
